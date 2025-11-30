@@ -1,0 +1,126 @@
+{% extends "base.html" %}
+
+{% block title %}Patient Dashboard - HMS{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2><i class="fas fa-hospital-user"></i> Patient Dashboard</h2>
+</div>
+
+<!-- Quick Stats -->
+<div class="row mb-4">
+    <div class="col-md-4">
+        <div class="card bg-primary text-white shadow">
+            <div class="card-body text-center">
+                <h6 class="card-title text-white-50"><i class="fas fa-calendar-check"></i> Upcoming Appointments</h6>
+                <h2 class="mb-0">{{ upcoming_appointments|length }}</h2>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card bg-success text-white shadow">
+            <div class="card-body text-center">
+                <h6 class="card-title text-white-50"><i class="fas fa-hospital"></i> Available Doctors</h6>
+                <h2 class="mb-0">{{ available_doctors|length }}</h2>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card bg-info text-white shadow">
+            <div class="card-body text-center">
+                <h6 class="card-title text-white-50"><i class="fas fa-folder-open"></i> Departments</h6>
+                <h2 class="mb-0">{{ departments|length }}</h2>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Quick Actions -->
+<div class="row mb-4">
+    <div class="col-md-12">
+        <div class="card shadow">
+            <div class="card-header bg-light">
+                <h5 class="mb-0"><i class="fas fa-bolt"></i> Quick Actions</h5>
+            </div>
+            <div class="card-body">
+                <a href="{{ url_for('patient.search_doctors') }}" class="btn btn-primary me-2">
+                    <i class="fas fa-search"></i> Find Doctors
+                </a>
+                <a href="{{ url_for('patient.appointments') }}" class="btn btn-info me-2">
+                    <i class="fas fa-calendar"></i> My Appointments
+                </a>
+                <a href="{{ url_for('patient.treatment_history') }}" class="btn btn-success me-2">
+                    <i class="fas fa-history"></i> Medical History
+                </a>
+                <a href="{{ url_for('patient.profile') }}" class="btn btn-outline-primary">
+                    <i class="fas fa-user"></i> Edit Profile
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Upcoming Appointments -->
+<div class="row mb-4">
+    <div class="col-md-6">
+        <div class="card shadow">
+            <div class="card-header bg-light">
+                <h5 class="mb-0"><i class="fas fa-calendar-check"></i> Upcoming Appointments</h5>
+            </div>
+            <div class="card-body">
+                {% if upcoming_appointments %}
+                    <div class="list-group">
+                        {% for appointment in upcoming_appointments %}
+                            <div class="list-group-item">
+                                <div class="d-flex justify-content-between">
+                                    <div>
+                                        <h6 class="mb-1"><i class="fas fa-user-md"></i> Dr. {{ appointment.doctor.user.username }}</h6>
+                                        <small class="text-muted">{{ appointment.appointment_date.strftime('%Y-%m-%d') }} at {{ appointment.appointment_time }}</small>
+                                        <small class="d-block text-muted">{{ appointment.doctor.department.name }}</small>
+                                    </div>
+                                    <div>
+                                        <span class="badge bg-warning">{{ appointment.status }}</span>
+                                    </div>
+                                </div>
+                                <div class="mt-2">
+                                    <a href="{{ url_for('patient.view_appointment', appointment_id=appointment.id) }}" class="btn btn-sm btn-outline-primary">View</a>
+                                    <a href="{{ url_for('patient.reschedule_appointment', appointment_id=appointment.id) }}" class="btn btn-sm btn-outline-warning">Reschedule</a>
+                                    <form method="POST" action="{{ url_for('patient.cancel_appointment', appointment_id=appointment.id) }}" style="display: inline;">
+                                        <button type="submit" class="btn btn-sm btn-outline-danger" onclick="return confirm('Cancel this appointment?')">Cancel</button>
+                                    </form>
+                                </div>
+                            </div>
+                        {% endfor %}
+                    </div>
+                {% else %}
+                    <p class="text-muted mb-0">No upcoming appointments. <a href="{{ url_for('patient.search_doctors') }}">Book one now!</a></p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+
+    <!-- Available Departments -->
+    <div class="col-md-6">
+        <div class="card shadow">
+            <div class="card-header bg-light">
+                <h5 class="mb-0"><i class="fas fa-hospital"></i> Departments</h5>
+            </div>
+            <div class="card-body">
+                {% if departments %}
+                    <div class="row">
+                        {% for dept in departments %}
+                            <div class="col-md-6 mb-2">
+                                <a href="{{ url_for('patient.search_doctors', type='specialization', q=dept.name) }}" class="btn btn-outline-primary btn-block w-100">
+                                    <i class="fas fa-plus-circle"></i> {{ dept.name }}
+                                </a>
+                            </div>
+                        {% endfor %}
+                    </div>
+                {% else %}
+                    <p class="text-muted">No departments available.</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

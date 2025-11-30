@@ -1,0 +1,422 @@
+/* Hospital Management System - Custom Styles */
+
+:root {
+    --primary-color: #2563eb;
+    --secondary-color: #1e40af;
+    --success-color: #16a34a;
+    --danger-color: #dc2626;
+    --warning-color: #ea580c;
+    --info-color: #0284c7;
+    --light-bg: #f5f5f5;
+    --border-color: #cccccc;
+}
+
+/* General Styles */
+body {
+    font-family: Arial, sans-serif;
+    background-color: #ffffff;
+    color: #333333;
+    line-height: 1.5;
+}
+
+main {
+    min-height: calc(100vh - 200px);
+    padding: 20px;
+}
+
+/* Navigation Bar */
+.navbar {
+    box-shadow: 0 1px 1px #cccccc;
+    background-color: var(--primary-color);
+    padding: 8px 0;
+    border-bottom: 1px solid #999999;
+}
+
+.navbar-brand {
+    font-size: 18px;
+    font-weight: bold;
+    color: white !important;
+}
+
+.nav-link {
+    font-weight: normal;
+    font-size: 14px;
+    color: white !important;
+    margin: 0 8px;
+}
+
+.nav-link:hover {
+    color: #cccccc !important;
+}
+
+/* Cards */
+.card {
+    border: 1px solid #cccccc;
+    border-radius: 0px;
+    transition: none;
+    background-color: #ffffff;
+    box-shadow: 0 1px 1px #dddddd;
+    margin-left: 2px;
+    margin-right: -1px;
+    padding-top: 3px;
+}
+
+.card:hover {
+    box-shadow: 0 1px 1px #dddddd;
+}
+
+.card-header {
+    border-bottom: 1px solid #cccccc;
+    font-weight: bold;
+    background-color: #f5f5f5;
+    color: #333333;
+    padding: 12px;
+    margin-left: -1px;
+    margin-right: 2px;
+}
+
+/* Badge Styles */
+.badge {
+    padding: 4px 8px;
+    font-weight: normal;
+    border-radius: 0px;
+    font-size: 12px;
+    box-shadow: none;
+}
+
+/* Tables */
+.table {
+    margin-bottom: 0;
+    font-size: 13px;
+}
+
+.table thead th {
+    background-color: #f5f5f5;
+    font-weight: bold;
+    border-bottom: 1px solid #cccccc;
+    vertical-align: middle;
+    color: #333333;
+    padding: 10px;
+    text-transform: none;
+    font-size: 13px;
+    letter-spacing: normal;
+}
+
+.table tbody td {
+    padding: 10px;
+    vertical-align: middle;
+}
+
+.table tbody tr {
+    border-bottom: 1px solid #dddddd;
+}
+
+.table tbody tr:hover {
+    background-color: #f9f9f9;
+    border-left: none;
+}
+
+/* Buttons */
+.btn {
+    border-radius: 0px;
+    font-weight: normal;
+    transition: none;
+    border: 1px solid #999999;
+    padding: 8px 16px;
+    font-size: 13px;
+}
+
+.btn-primary {
+    background-color: var(--primary-color);
+    color: white;
+    box-shadow: none;
+    border-color: var(--primary-color);
+}
+
+.btn-primary:hover {
+    background-color: var(--secondary-color);
+    box-shadow: none;
+    transform: none;
+}
+
+.btn-outline-secondary {
+    border: 1px solid #cccccc;
+    color: #333333;
+    background-color: white;
+}
+
+.btn-outline-secondary:hover {
+    background-color: #f5f5f5;
+    border-color: #999999;
+}
+
+.btn-sm {
+    padding: 4px 8px;
+    font-size: 11px;
+}
+
+.btn-sm {
+    padding: 0.25rem 0.5rem;
+    font-size: 0.875rem;
+}
+
+/* Forms */
+.form-control, .form-select {
+    border-radius: 0px;
+    border: 1px solid #cccccc;
+    transition: none;
+    background-color: #ffffff;
+    font-size: 13px;
+    padding: 8px 10px;
+}
+
+.form-control:focus, .form-select:focus {
+    border-color: var(--primary-color);
+    box-shadow: none;
+}
+
+.form-label {
+    font-weight: bold;
+    margin-bottom: 4px;
+    color: #333333;
+    font-size: 13px;
+}
+
+/* Jumbotron */
+.jumbotron {
+    border-radius: 0px;
+    background-color: #f5f5f5;
+    padding: 30px 20px;
+    box-shadow: none;
+    border: 1px solid #cccccc;
+}
+
+.jumbotron h1 {
+    font-weight: bold;
+    text-shadow: none;
+    font-size: 28px;
+    color: var(--primary-color);
+}
+
+.jumbotron p {
+    font-size: 16px;
+    font-weight: normal;
+    color: #333333;
+}
+
+/* Alert Messages */
+.alert {
+    border-radius: 0px;
+    border-left: 3px solid;
+    box-shadow: none;
+    border: 1px solid;
+}
+
+.alert-success {
+    background-color: #f0f9ff;
+    color: #333333;
+    border-color: var(--success-color);
+}
+
+.alert-danger {
+    background-color: #fff5f5;
+    color: #333333;
+    border-color: var(--danger-color);
+}
+
+.alert-info {
+    background-color: #f0f9ff;
+    color: #333333;
+    border-color: var(--info-color);
+}
+
+/* Dashboard Statistics Cards */
+.card.bg-primary,
+.card.bg-success,
+.card.bg-info,
+.card.bg-warning {
+    border-radius: 0px;
+    border: 1px solid #999999;
+    margin-bottom: 12px;
+    color: white;
+    box-shadow: none;
+    margin-left: 3px;
+    padding-left: 2px;
+}
+
+/* Pagination */
+.pagination {
+    gap: 0px;
+}
+
+.page-link {
+    border-radius: 0px;
+    margin: 0px;
+    color: var(--primary-color);
+    border: 1px solid #cccccc;
+    font-weight: normal;
+    font-size: 12px;
+}
+
+.page-link:hover {
+    background-color: #f5f5f5;
+    border-color: #cccccc;
+}
+
+.page-item.active .page-link {
+    background-color: var(--primary-color);
+    border-color: var(--primary-color);
+    color: white;
+}
+
+/* Search Box */
+.search-box {
+    margin-bottom: 1rem;
+}
+
+/* Doctor/Patient Cards */
+.doctor-card, .patient-card {
+    border-radius: 0px;
+    border: 1px solid #cccccc;
+    transition: none;
+    margin-bottom: 8px;
+    padding-right: 3px;
+    margin-left: -2px;
+}
+
+.doctor-card:hover, .patient-card:hover {
+    box-shadow: 0 1px 2px #dddddd;
+    border-color: #999999;
+}
+
+/* Icon Styling */
+i {
+    margin-right: 4px;
+    font-size: 14px;
+}
+
+/* Basic Spacing */
+h1 {
+    letter-spacing: normal;
+    margin-bottom: 10px;
+    font-size: 24px;
+    color: #333333;
+}
+
+h2 {
+    color: #333333;
+    border-bottom: none;
+    padding-bottom: 0px;
+    margin-bottom: 10px;
+    font-size: 18px;
+}
+
+h3 {
+    color: #333333;
+    font-weight: bold;
+    margin-top: 15px;
+    font-size: 16px;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .card {
+        margin-bottom: 10px;
+    }
+
+    .table {
+        font-size: 11px;
+    }
+
+    .navbar-brand {
+        font-size: 16px;
+    }
+
+    main {
+        padding: 10px;
+    }
+
+    .btn {
+        width: 100%;
+        margin-bottom: 4px;
+    }
+}
+
+/* Utility Classes */
+.text-center {
+    text-align: center;
+}
+
+.mt-2 {
+    margin-top: 6px;
+}
+
+.mb-2 {
+    margin-bottom: 6px;
+}
+
+.mt-3 {
+    margin-top: 12px;
+}
+
+.mb-3 {
+    margin-bottom: 12px;
+}
+
+.mt-4 {
+    margin-top: 20px;
+}
+
+.mb-4 {
+    margin-bottom: 20px;
+}
+
+.shadow-sm {
+    box-shadow: 0 1px 1px #dddddd;
+}
+
+.shadow {
+    box-shadow: 0 1px 2px #dddddd;
+}
+
+/* Basic Dropdown */
+.dropdown-menu {
+    border: 1px solid #cccccc;
+    border-radius: 0px;
+    box-shadow: 0 1px 2px #dddddd;
+}
+
+.dropdown-item {
+    padding: 8px 12px;
+    font-weight: normal;
+    font-size: 13px;
+}
+
+.dropdown-item:hover {
+    background-color: #f5f5f5;
+    color: var(--primary-color);
+}
+.status-active {
+    color: var(--success-color);
+    font-weight: 600;
+}
+
+.status-inactive {
+    color: var(--danger-color);
+    font-weight: 600;
+}
+
+.status-pending {
+    color: var(--warning-color);
+    font-weight: 600;
+}
+
+
+footer {
+    background-color: #374151;
+    color: #d1d5db;
+    margin-top: auto;
+    border-top: 1px solid var(--border-color);
+}
+
+

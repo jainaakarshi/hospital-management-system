@@ -1,0 +1,114 @@
+{% extends "base.html" %}
+
+{% block title %}Doctors - HMS{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2><i class="fas fa-user-md"></i> Doctors Management</h2>
+    <a href="{{ url_for('admin.add_doctor') }}" class="btn btn-primary">
+        <i class="fas fa-user-plus"></i> Add Doctor
+    </a>
+</div>
+
+<!-- Search Form -->
+<div class="card mb-4 shadow">
+    <div class="card-body">
+        <form method="GET" class="row g-3">
+            <div class="col-md-9">
+                <input type="text" class="form-control" name="search" placeholder="Search by name or specialization..." value="{{ search }}">
+            </div>
+            <div class="col-md-3">
+                <button type="submit" class="btn btn-primary w-100">Search</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- Doctors Table -->
+<div class="card shadow">
+    <div class="card-body">
+        {% if doctors.items %}
+            <div class="table-responsive">
+                <table class="table table-hover">
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>Email</th>
+                            <th>Specialization</th>
+                            <th>Phone</th>
+                            <th>Experience</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for doctor in doctors.items %}
+                            <tr>
+                                <td><i class="fas fa-user-md"></i> {{ doctor.user.username }}</td>
+                                <td>{{ doctor.user.email }}</td>
+                                <td><span class="badge bg-info">{{ doctor.department.name }}</span></td>
+                                <td>{{ doctor.phone or 'N/A' }}</td>
+                                <td>{{ doctor.experience_years or 'N/A' }} years</td>
+                                <td>
+                                    {% if doctor.is_active %}
+                                        <span class="badge bg-success">Active</span>
+                                    {% else %}
+                                        <span class="badge bg-danger">Inactive</span>
+                                    {% endif %}
+                                </td>
+                                <td>
+                                    <a href="{{ url_for('admin.edit_doctor', doctor_id=doctor.id) }}" class="btn btn-sm btn-warning">
+                                        <i class="fas fa-edit"></i>
+                                    </a>
+                                    <form method="POST" action="{{ url_for('admin.toggle_doctor_status', doctor_id=doctor.id) }}" style="display: inline;">
+                                        {% if doctor.is_active %}
+                                            <button type="submit" class="btn btn-sm btn-danger" onclick="return confirm('Deactivate this doctor?')">
+                                                <i class="fas fa-ban"></i>
+                                            </button>
+                                        {% else %}
+                                            <button type="submit" class="btn btn-sm btn-success">
+                                                <i class="fas fa-check"></i>
+                                            </button>
+                                        {% endif %}
+                                    </form>
+                                </td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Pagination -->
+            <nav aria-label="Page navigation">
+                <ul class="pagination justify-content-center">
+                    {% if doctors.has_prev %}
+                        <li class="page-item">
+                            <a class="page-link" href="{{ url_for('admin.doctors', page=doctors.prev_num, search=search) }}">Previous</a>
+                        </li>
+                    {% endif %}
+
+                    {% for page_num in doctors.iter_pages() %}
+                        {% if page_num %}
+                            {% if page_num == doctors.page %}
+                                <li class="page-item active"><span class="page-link">{{ page_num }}</span></li>
+                            {% else %}
+                                <li class="page-item">
+                                    <a class="page-link" href="{{ url_for('admin.doctors', page=page_num, search=search) }}">{{ page_num }}</a>
+                                </li>
+                            {% endif %}
+                        {% endif %}
+                    {% endfor %}
+
+                    {% if doctors.has_next %}
+                        <li class="page-item">
+                            <a class="page-link" href="{{ url_for('admin.doctors', page=doctors.next_num, search=search) }}">Next</a>
+                        </li>
+                    {% endif %}
+                </ul>
+            </nav>
+        {% else %}
+            <p class="text-muted">No doctors found.</p>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

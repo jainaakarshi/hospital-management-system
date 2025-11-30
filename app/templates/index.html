@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+
+{% block title %}Home - Hospital Management System{% endblock %}
+
+{% block content %}
+<div class="row mb-5">
+    <div class="col-md-12">
+        <div class="jumbotron bg-primary text-white p-5 rounded">
+            <h1 class="display-4"><i class="fas fa-hospital"></i> Hospital Management System</h1>
+            <p class="lead">Manage patient care, appointments, and healthcare operations efficiently.</p>
+            
+            {% if not current_user.is_authenticated %}
+                <div class="mt-4">
+                    <a class="btn btn-light btn-lg me-2" href="{{ url_for('auth.login') }}" role="button">
+                        <i class="fas fa-sign-in-alt"></i> Login
+                    </a>
+                    <a class="btn btn-outline-light btn-lg" href="{{ url_for('auth.register') }}" role="button">
+                        <i class="fas fa-user-plus"></i> Register as Patient
+                    </a>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+
+<div class="row mb-5">
+    <div class="col-md-4">
+        <div class="card text-center shadow-sm">
+            <div class="card-body">
+                <h2 class="card-title"><i class="fas fa-user-md text-primary"></i></h2>
+                <h5 class="card-title">For Doctors</h5>
+                <p class="card-text">Manage your appointments, view patient history, and provide medical care efficiently.</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card text-center shadow-sm">
+            <div class="card-body">
+                <h2 class="card-title"><i class="fas fa-hospital-user text-success"></i></h2>
+                <h5 class="card-title">For Patients</h5>
+                <p class="card-text">Find doctors, book appointments, and access your medical history online.</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card text-center shadow-sm">
+            <div class="card-body">
+                <h2 class="card-title"><i class="fas fa-cogs text-danger"></i></h2>
+                <h5 class="card-title">For Administrators</h5>
+                <p class="card-text">Manage doctors, patients, departments, and monitor all appointments.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+{% endblock %}

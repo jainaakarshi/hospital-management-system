@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+
+{% block title %}Reschedule Appointment - HMS{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card shadow mt-4">
+            <div class="card-header bg-primary text-white">
+                <h4 class="mb-0"><i class="fas fa-edit"></i> Reschedule Appointment</h4>
+            </div>
+            <div class="card-body">
+                <div class="alert alert-info mb-4">
+                    <p class="mb-0">Current: {{ appointment.appointment_date }} at {{ appointment.appointment_time }}</p>
+                    <p class="mb-0">Doctor: Dr. {{ doctor.user.username }}</p>
+                </div>
+                
+                <form method="POST" novalidate>
+                    <div class="mb-3">
+                        <label for="appointment_date" class="form-label">New Date</label>
+                        <select class="form-control" id="appointment_date" name="appointment_date" required>
+                            <option value="">Choose a date...</option>
+                            {% for availability in availabilities %}
+                                <option value="{{ availability.date.strftime('%Y-%m-%d') }}">
+                                    {{ availability.date.strftime('%A, %B %d, %Y') }}
+                                </option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="appointment_time" class="form-label">New Time</label>
+                        <select class="form-control" id="appointment_time" name="appointment_time" required>
+                            <option value="">Choose a time...</option>
+                            <option value="09:00">9:00 AM</option>
+                            <option value="10:00">10:00 AM</option>
+                            <option value="11:00">11:00 AM</option>
+                            <option value="14:00">2:00 PM</option>
+                            <option value="15:00">3:00 PM</option>
+                            <option value="16:00">4:00 PM</option>
+                        </select>
+                    </div>
+                    
+                    <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                        <a href="{{ url_for('patient.appointments') }}" class="btn btn-outline-secondary">Cancel</a>
+                        <button type="submit" class="btn btn-primary">Reschedule</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

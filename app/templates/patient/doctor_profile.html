@@ -1,0 +1,117 @@
+{% extends "base.html" %}
+
+{% block title %}Doctor Profile - HMS{% endblock %}
+
+{% block content %}
+<div class="row mb-4">
+    <div class="col-md-12">
+        <a href="{{ url_for('patient.search_doctors') }}" class="btn btn-outline-secondary mb-3">
+            <i class="fas fa-arrow-left"></i> Back to Search
+        </a>
+        <h2><i class="fas fa-user-md"></i> Dr. {{ doctor.user.username }}</h2>
+    </div>
+</div>
+
+<!-- Doctor Information -->
+<div class="row mb-4">
+    <div class="col-md-8">
+        <div class="card shadow">
+            <div class="card-header bg-light">
+                <h5 class="mb-0">Doctor Information</h5>
+            </div>
+            <div class="card-body">
+                <div class="row mb-3">
+                    <div class="col-md-6">
+                        <p class="mb-2"><strong><i class="fas fa-hospital"></i> Specialization:</strong></p>
+                        <p class="text-muted">{{ doctor.department.name }}</p>
+                    </div>
+                    <div class="col-md-6">
+                        <p class="mb-2"><strong><i class="fas fa-phone"></i> Phone:</strong></p>
+                        <p class="text-muted">{{ doctor.phone or 'Not provided' }}</p>
+                    </div>
+                </div>
+                <div class="row mb-3">
+                    <div class="col-md-6">
+                        <p class="mb-2"><strong><i class="fas fa-graduation-cap"></i> Qualification:</strong></p>
+                        <p class="text-muted">{{ doctor.qualification or 'Not provided' }}</p>
+                    </div>
+                    <div class="col-md-6">
+                        <p class="mb-2"><strong><i class="fas fa-briefcase"></i> Experience:</strong></p>
+                        <p class="text-muted">{{ doctor.experience_years or 'Not provided' }} years</p>
+                    </div>
+                </div>
+                <div>
+                    <p class="mb-2"><strong><i class="fas fa-envelope"></i> Email:</strong></p>
+                    <p class="text-muted">{{ doctor.user.email }}</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Quick Stats -->
+    <div class="col-md-4">
+        <div class="card bg-primary text-white shadow mb-3">
+            <div class="card-body">
+                <h6 class="card-title text-white-50"><i class="fas fa-calendar-check"></i> Available Slots</h6>
+                <h2 class="mb-0">{{ availabilities|length }}</h2>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Availability Schedule -->
+<div class="row mb-4">
+    <div class="col-md-12">
+        <div class="card shadow">
+            <div class="card-header bg-light">
+                <h5 class="mb-0"><i class="fas fa-clock"></i> Availability Schedule (Next 7 Days)</h5>
+            </div>
+            <div class="card-body">
+                {% if availabilities %}
+                    <div class="table-responsive">
+                        <table class="table table-sm">
+                            <thead>
+                                <tr>
+                                    <th>Date</th>
+                                    <th>Day</th>
+                                    <th>Time Slot</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for availability in availabilities %}
+                                    <tr>
+                                        <td>{{ availability.date.strftime('%Y-%m-%d') }}</td>
+                                        <td>{{ availability.date.strftime('%A') }}</td>
+                                        <td>{{ availability.start_time }} - {{ availability.end_time }}</td>
+                                        <td>
+                                            <a href="{{ url_for('patient.book_appointment', doctor_id=doctor.id) }}" class="btn btn-sm btn-primary">
+                                                <i class="fas fa-calendar-plus"></i> Book
+                                            </a>
+                                        </td>
+                                    </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                {% else %}
+                    <div class="alert alert-warning">
+                        <i class="fas fa-exclamation-triangle"></i> No availability in the next 7 days.
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Book Appointment Button -->
+<div class="row">
+    <div class="col-md-12">
+        {% if availabilities %}
+            <a href="{{ url_for('patient.book_appointment', doctor_id=doctor.id) }}" class="btn btn-lg btn-primary w-100">
+                <i class="fas fa-calendar-plus"></i> Book Appointment Now
+            </a>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

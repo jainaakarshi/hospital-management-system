@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+
+{% block title %}Book Appointment - HMS{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card shadow mt-4">
+            <div class="card-header bg-primary text-white">
+                <h4 class="mb-0"><i class="fas fa-calendar-plus"></i> Book Appointment with Dr. {{ doctor.user.username }}</h4>
+            </div>
+            <div class="card-body">
+                <!-- Doctor Info Card -->
+                <div class="alert alert-info mb-4">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <p class="mb-1"><strong>Doctor:</strong> Dr. {{ doctor.user.username }}</p>
+                            <p class="mb-0"><strong>Specialization:</strong> {{ doctor.department.name }}</p>
+                        </div>
+                        <div class="col-md-6">
+                            <p class="mb-1"><strong>Experience:</strong> {{ doctor.experience_years or 'N/A' }} years</p>
+                            <p class="mb-0"><strong>Qualification:</strong> {{ doctor.qualification or 'N/A' }}</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Booking Form -->
+                <form method="POST" novalidate>
+                    <div class="mb-3">
+                        <label for="appointment_date" class="form-label">Select Date</label>
+                        <select class="form-control" id="appointment_date" name="appointment_date" required onchange="this.form.submit()">
+                            <option value="">Choose a date...</option>
+                            {% for availability in availabilities %}
+                                <option value="{{ availability.date.strftime('%Y-%m-%d') }}">
+                                    {{ availability.date.strftime('%A, %B %d, %Y') }}
+                                </option>
+                            {% endfor %}
+                        </select>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="appointment_time" class="form-label">Select Time</label>
+                        <select class="form-control" id="appointment_time" name="appointment_time" required>
+                            <option value="">Choose a time...</option>
+                            <!-- Time slots will be populated based on selected date -->
+                            {% for availability in availabilities %}
+                                {% if availability.start_time and availability.end_time %}
+                                    <option value="09:00">9:00 AM</option>
+                                    <option value="09:30">9:30 AM</option>
+                                    <option value="10:00">10:00 AM</option>
+                                    <option value="10:30">10:30 AM</option>
+                                    <option value="11:00">11:00 AM</option>
+                                    <option value="11:30">11:30 AM</option>
+                                    <option value="14:00">2:00 PM</option>
+                                    <option value="14:30">2:30 PM</option>
+                                    <option value="15:00">3:00 PM</option>
+                                    <option value="15:30">3:30 PM</option>
+                                    <option value="16:00">4:00 PM</option>
+                                    <option value="16:30">4:30 PM</option>
+                                {% endif %}
+                            {% endfor %}
+                        </select>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="reason" class="form-label">Reason for Visit</label>
+                        <textarea class="form-control" id="reason" name="reason" rows="4" placeholder="Describe your symptoms or reason for visit..."></textarea>
+                    </div>
+
+                    <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                        <a href="{{ url_for('patient.doctor_profile', doctor_id=doctor.id) }}" class="btn btn-outline-secondary">Cancel</a>
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-check"></i> Confirm Booking
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

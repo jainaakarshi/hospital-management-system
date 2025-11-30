@@ -1,0 +1,95 @@
+{% extends "base.html" %}
+
+{% block title %}Medical History - HMS{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2><i class="fas fa-history"></i> Medical History</h2>
+</div>
+
+<!-- Treatment Records -->
+<div class="card shadow">
+    <div class="card-body">
+        {% if treatments %}
+            {% for treatment in treatments %}
+                <div class="card mb-3 border-left-primary">
+                    <div class="card-header bg-light d-flex justify-content-between align-items-center">
+                        <div>
+                            <h6 class="mb-0">
+                                <i class="fas fa-user-md"></i> Dr. {{ treatment.doctor.user.username }}
+                            </h6>
+                            <small class="text-muted">{{ treatment.appointment.appointment_date.strftime('%Y-%m-%d') }} at {{ treatment.appointment.appointment_time }}</small>
+                        </div>
+                        <span class="badge bg-success">Completed</span>
+                    </div>
+                    <div class="card-body">
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <h6><strong><i class="fas fa-stethoscope"></i> Diagnosis</strong></h6>
+                                <p class="text-muted">{{ treatment.diagnosis }}</p>
+                            </div>
+                            <div class="col-md-6">
+                                <h6><strong><i class="fas fa-prescription-bottle"></i> Prescription</strong></h6>
+                                <p class="text-muted">{{ treatment.prescription or 'N/A' }}</p>
+                            </div>
+                        </div>
+
+                        {% if treatment.treatment_notes %}
+                            <div class="row mb-3">
+                                <div class="col-md-12">
+                                    <h6><strong><i class="fas fa-clipboard"></i> Treatment Notes</strong></h6>
+                                    <p class="text-muted">{{ treatment.treatment_notes }}</p>
+                                </div>
+                            </div>
+                        {% endif %}
+
+                        {% if treatment.follow_up_required %}
+                            <div class="alert alert-warning" role="alert">
+                                <i class="fas fa-calendar-alt"></i> <strong>Follow-up Required:</strong> 
+                                {% if treatment.follow_up_date %}
+                                    {{ treatment.follow_up_date.strftime('%Y-%m-%d') }}
+                                {% else %}
+                                    As per doctor's advice
+                                {% endif %}
+                            </div>
+                        {% endif %}
+                    </div>
+                </div>
+            {% endfor %}
+
+            <!-- Pagination -->
+            <nav aria-label="Page navigation">
+                <ul class="pagination justify-content-center">
+                    {% if treatments.has_prev %}
+                        <li class="page-item">
+                            <a class="page-link" href="{{ url_for('patient.treatment_history', page=treatments.prev_num) }}">Previous</a>
+                        </li>
+                    {% endif %}
+
+                    {% for page_num in treatments.iter_pages() %}
+                        {% if page_num %}
+                            {% if page_num == treatments.page %}
+                                <li class="page-item active"><span class="page-link">{{ page_num }}</span></li>
+                            {% else %}
+                                <li class="page-item">
+                                    <a class="page-link" href="{{ url_for('patient.treatment_history', page=page_num) }}">{{ page_num }}</a>
+                                </li>
+                            {% endif %}
+                        {% endif %}
+                    {% endfor %}
+
+                    {% if treatments.has_next %}
+                        <li class="page-item">
+                            <a class="page-link" href="{{ url_for('patient.treatment_history', page=treatments.next_num) }}">Next</a>
+                        </li>
+                    {% endif %}
+                </ul>
+            </nav>
+        {% else %}
+            <div class="alert alert-info">
+                <i class="fas fa-info-circle"></i> No treatment records found yet.
+            </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

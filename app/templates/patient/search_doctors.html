@@ -1,0 +1,102 @@
+{% extends "base.html" %}
+
+{% block title %}Search Doctors - HMS{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2><i class="fas fa-search"></i> Find Doctors</h2>
+</div>
+
+<!-- Search Form -->
+<div class="card mb-4 shadow">
+    <div class="card-body">
+        <form method="GET" class="row g-3">
+            <div class="col-md-6">
+                <label for="search_type" class="form-label">Search By:</label>
+                <select class="form-control" id="search_type" name="type" onchange="this.form.submit()">
+                    <option value="specialization" {% if search_type == 'specialization' %}selected{% endif %}>Specialization</option>
+                    <option value="name" {% if search_type == 'name' %}selected{% endif %}>Doctor Name</option>
+                </select>
+            </div>
+            <div class="col-md-6">
+                <label for="search_query" class="form-label">Search:</label>
+                <div class="input-group">
+                    <input type="text" class="form-control" id="search_query" name="q" placeholder="Enter keyword..." value="{{ search_query }}" required>
+                    <button class="btn btn-primary" type="submit">Search</button>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- Search Results -->
+<div class="row">
+    {% if doctors %}
+        {% for doctor in doctors %}
+            <div class="col-md-6 mb-4">
+                <div class="card shadow doctor-card">
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between align-items-start mb-3">
+                            <div>
+                                <h5 class="card-title">
+                                    <i class="fas fa-user-md text-primary"></i> Dr. {{ doctor.user.username }}
+                                </h5>
+                                <p class="card-text text-muted mb-2">
+                                    <strong>{{ doctor.department.name }}</strong>
+                                </p>
+                            </div>
+                            <span class="badge bg-success">Available</span>
+                        </div>
+
+                        <div class="mb-3">
+                            <p class="mb-1"><small><strong>Email:</strong> {{ doctor.user.email }}</small></p>
+                            <p class="mb-1"><small><strong>Phone:</strong> {{ doctor.phone or 'N/A' }}</small></p>
+                            <p class="mb-1"><small><strong>Qualification:</strong> {{ doctor.qualification or 'N/A' }}</small></p>
+                            <p class="mb-0"><small><strong>Experience:</strong> {{ doctor.experience_years or 'N/A' }} years</small></p>
+                        </div>
+
+                        <div class="d-grid gap-2">
+                            <a href="{{ url_for('patient.doctor_profile', doctor_id=doctor.id) }}" class="btn btn-primary">
+                                <i class="fas fa-eye"></i> View Profile & Book
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        {% endfor %}
+    {% else %}
+        <div class="col-md-12">
+            <div class="alert alert-warning" role="alert">
+                <i class="fas fa-exclamation-triangle"></i>
+                {% if search_query %}
+                    No doctors found matching "{{ search_query }}". Try a different search.
+                {% else %}
+                    Enter a search term to find doctors.
+                {% endif %}
+            </div>
+        </div>
+    {% endif %}
+</div>
+
+<!-- Browse by Department -->
+{% if not search_query %}
+    <div class="row mt-5">
+        <div class="col-md-12">
+            <h4><i class="fas fa-hospital"></i> Browse by Department</h4>
+            <hr>
+        </div>
+        {% for dept in departments %}
+            <div class="col-md-3 mb-3">
+                <div class="card text-center shadow-sm">
+                    <div class="card-body">
+                        <h6 class="card-title">{{ dept.name }}</h6>
+                        <a href="{{ url_for('patient.search_doctors', type='specialization', q=dept.name) }}" class="btn btn-sm btn-outline-primary">
+                            Find Doctors
+                        </a>
+                    </div>
+                </div>
+            </div>
+        {% endfor %}
+    </div>
+{% endif %}
+{% endblock %}
